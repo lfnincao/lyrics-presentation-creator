@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lyrics Presentation Creator</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header class="page-head">
+  <p class="eyebrow">SETLIST WORKSPACE</p>
+  <h1>Lyrics Presentation Creator</h1>
+  <p>Choose hymns and psalms, check the slides, and export an editable deck or handout.</p>
+</header>
+<main>
+  <aside class="exports" aria-label="Export options">
+    <label>Setlist name <input id="setlist-name" maxlength="100" placeholder="e.g. Sunday morning"></label>
+    <div class="actions">
+      <button type="button" class="primary" id="odp" disabled>Download slides (.odp)</button>
+      <button type="button" id="odt" disabled>Download handout (.odt)</button>
+    </div>
+    <p id="status" role="status">Loading the offline catalog…</p>
+  </aside>
+  <noscript>This tool needs JavaScript enabled. The legacy command-line version is also available in the repository.</noscript>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="find-heading">
+      <h2 id="find-heading"><span class="step">1</span> Find a song</h2>
+      <label>Hymn, psalm, or first line <input id="search" type="search" placeholder="Try H A12 or P 4A" autocomplete="off"></label>
+      <label for="results" class="sr-only">Matching songs</label>
+      <select id="results" size="7"></select>
+      <div id="picker"></div>
+      <details>
+        <summary>Paste a setlist</summary>
+        <label>One entry per line <textarea id="paste" rows="5" placeholder="P 24:1-3,5&#10;H A12&#10;----"></textarea></label>
+        <p class="hint">Leave out verse numbers for the standard selection. A line of dashes adds a blank slide.</p>
+        <div class="actions">
+          <button type="button" id="paste-add">Add pasted lines</button>
+          <button type="button" id="example">Fill in example</button>
+        </div>
+        <div id="paste-notices" role="status"></div>
+      </details>
+    </section>
+    <section class="panel" aria-labelledby="arrange-heading">
+      <h2 id="arrange-heading"><span class="step">2</span> Arrange</h2>
+      <p class="hint">Use the arrows to reorder songs or add a blank between them.</p>
+      <button id="blank" type="button">+ Add blank slide</button>
+      <ol id="setlist"></ol>
+    </section>
+    <section class="panel preview" aria-labelledby="preview-heading">
+      <h2 id="preview-heading"><span class="step">3</span> Preview</h2>
+      <p class="hint" id="preview-caption">Check the slide breaks before exporting. Line wrapping may differ in your presentation app.</p>
+      <div class="preview-nav">
+        <button id="prev" type="button" aria-label="Previous slide" disabled>←</button>
+        <span id="position" aria-live="polite">No slides</span>
+        <button id="next" type="button" aria-label="Next slide" disabled>→</button>
+      </div>
+      <div id="slide" aria-describedby="preview-caption"></div>
+      <p id="slide-note" class="warning"></p>
+    </section>
+  </div>
+</main>
+<footer>Runs on this device. The setlist and downloads aren’t sent to a server.</footer>
+<script>/* APP */</script>
+</body>
+</html>
