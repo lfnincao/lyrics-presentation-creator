@@ -301,12 +301,12 @@ function countNonemptyLines($text)
 function resolveVersePath($book, $number, $verse)
 {
     $file = $book . '-' . $number . '-' . trim($verse) . '.txt';
-    $mainPath = 'txt/' . $file;
+    $mainPath = __DIR__ . '/../txt/' . $file;
     if (is_file($mainPath)) {
         return $mainPath;
     }
 
-    $augmentPath = 'txt/augment/' . $file;
+    $augmentPath = __DIR__ . '/../txt/augment/' . $file;
     if (is_file($augmentPath)) {
         return $augmentPath;
     }
@@ -333,12 +333,12 @@ function getVerseNumbersFromDir($dir, $book, $number)
 
 function getAllVerseNumbers($book, $number)
 {
-    $mainVerses = getVerseNumbersFromDir('txt/', $book, $number);
+    $mainVerses = getVerseNumbersFromDir(__DIR__ . '/../txt/', $book, $number);
     if (!empty($mainVerses)) {
         return $mainVerses;
     }
 
-    return getVerseNumbersFromDir('txt/augment/', $book, $number);
+    return getVerseNumbersFromDir(__DIR__ . '/../txt/augment/', $book, $number);
 }
 
 function formatLyricLineForXml($line)
