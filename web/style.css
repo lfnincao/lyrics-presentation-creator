@@ -33,6 +33,7 @@ summary{font-weight:700;cursor:pointer}
 details label{margin-top:.55rem}
 fieldset{margin:.35rem 0 .75rem;border:1px solid var(--line);border-radius:.55rem;padding:.45rem .6rem .6rem;min-width:0}
 legend{font-size:.82rem;font-weight:700}
+.verse-actions{margin:.25rem 0 .4rem}
 .verse-grid{display:flex;align-items:center;flex-wrap:wrap;gap:.15rem .55rem;max-height:11rem;overflow:auto}
 .verse-grid label{display:inline-flex;align-items:center;gap:.15rem;min-height:2rem;font-weight:500}
 .verse-grid input{accent-color:var(--accent)}
