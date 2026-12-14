@@ -82,6 +82,20 @@ async function start() {
       checked ? picked.add(v) : picked.delete(v);
       add.disabled = !picked.size;
     }, 'Verses to add');
+    const bulk = el('div', undefined, 'actions verse-actions');
+    const numbers = available(song);
+    const checks = boxes.querySelectorAll('input[type=checkbox]');
+    for (const [title, checked] of [['Select all', true], ['Select none', false]]) {
+      const button = el('button', title);
+      button.type = 'button';
+      button.addEventListener('click', () => {
+        picked = new Set(checked ? numbers : []);
+        for (const check of checks) check.checked = checked;
+        add.disabled = !picked.size;
+      });
+      bulk.append(button);
+    }
+    boxes.querySelector('.verse-grid').before(bulk);
     add.addEventListener('click', () => append([{key:selected, verses:[...picked].sort((a,b) => a-b)}]));
     $('picker').append(boxes, add);
   }
